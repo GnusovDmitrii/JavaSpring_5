@@ -1,6 +1,7 @@
 package ru.netology;
 
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import ru.netology.config.AppConfig;
 import ru.netology.controller.PostController;
 import ru.netology.exception.NotFoundException;
 
@@ -22,10 +23,9 @@ public class MainServlet extends HttpServlet {
 
     @Override
     public void init() {
-        var context = new AnnotationConfigApplicationContext("ru.netology");
+        var context = new AnnotationConfigApplicationContext(AppConfig.class);
         PostController controller = context.getBean(PostController.class);
     }
-
 
 
     @Override

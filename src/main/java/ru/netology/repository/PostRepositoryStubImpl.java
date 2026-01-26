@@ -14,7 +14,7 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-class   PostRepository implements IPostRepository {
+public class   PostRepository implements IPostRepository {
     private final ConcurrentHashMap<Long, Post> posts;
     private final AtomicLong idCounter = new AtomicLong(0L);
 
